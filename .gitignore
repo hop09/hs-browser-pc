@@ -1,0 +1,17 @@
+node_modules/
+ui/node_modules/
+dist/
+142-0502/
+data/profiles/
+data/browser-data/
+data/auth/
+data/runtime-ports.json
+data/defaults.json
+data/proxy-pool.json
+data/extension-pool.json
+data/logs/
+*.log
+.env
+.env.*
+.DS_Store
+Thumbs.db

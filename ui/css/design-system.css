@@ -1,0 +1,237 @@
+/* ============================================
+   HS Browser Design System
+   Light Theme | Premium ink + muted emerald accent
+   ============================================ */
+
+:root {
+  /* --- Primary Palette --- */
+  --primary-900: #0b0f0e;
+  --primary-800: #111716;
+  --primary-700: #1b2421;
+  --primary: #24312c;
+  --primary-500: #35443e;
+  --primary-400: #5b6b64;
+  --primary-300: #8a9791;
+  --primary-200: #c9d2cd;
+  --primary-100: #e6ebe8;
+  --primary-50: #f4f6f5;
+
+  /* --- Accent Palette --- */
+  --accent-800: #134e3a;
+  --accent-700: #166b4d;
+  --accent-600: #0e7c5b;
+  --accent-500: #11946b;
+  --accent: #11946b;
+  --accent-400: #3aa981;
+  --accent-300: #7bc7a8;
+  --accent-200: #bfe6d6;
+  --accent-100: #dff3ea;
+  --accent-50: #f0faf5;
+
+  /* --- Neutrals --- */
+  --white: #ffffff;
+  --gray-50: #f7f7f5;
+  --gray-100: #f1f1ee;
+  --gray-200: #e7e5e0;
+  --gray-300: #d8d5cf;
+  --gray-400: #b8b4ac;
+  --gray-500: #8a867f;
+  --gray-600: #6b675f;
+  --gray-700: #4a4741;
+  --gray-800: #2b2925;
+  --gray-900: #171512;
+  --black: #000000;
+
+  /* --- Semantic Colors --- */
+  --success: #11946b;
+  --success-light: #f0faf5;
+  --warning: #f39c12;
+  --warning-light: #fef5e7;
+  --error: #e74c3c;
+  --error-light: #fdeceb;
+  --info: #64748b;
+  --info-light: #f1f5f9;
+
+  /* --- Surfaces --- */
+  --bg-body: var(--gray-50);
+  --bg-surface: var(--white);
+  --bg-surface-raised: var(--white);
+  --bg-surface-overlay: var(--white);
+  --bg-muted: var(--gray-100);
+
+  /* --- Text --- */
+  --text-primary: var(--gray-900);
+  --text-secondary: var(--gray-600);
+  --text-tertiary: var(--gray-500);
+  --text-inverse: var(--white);
+  --text-accent: var(--accent-700);
+
+  /* --- Borders --- */
+  --border-light: var(--gray-200);
+  --border-default: var(--gray-300);
+  --border-strong: var(--gray-400);
+
+  /* --- Spacing --- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 32px;
+  --space-8: 40px;
+  --space-9: 48px;
+  --space-10: 64px;
+
+  /* --- Border Radius --- */
+  --radius-sm: 3px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 10px;
+  --radius-2xl: 24px;
+  --radius-full: 9999px;
+
+  /* --- Shadows --- */
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.07), 0 2px 4px rgba(0, 0, 0, 0.04);
+  --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.08), 0 4px 6px rgba(0, 0, 0, 0.04);
+  --shadow-xl: 0 20px 25px rgba(0, 0, 0, 0.1), 0 10px 10px rgba(0, 0, 0, 0.04);
+
+  /* --- Typography --- */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
+
+  --text-xs: 11px;
+  --text-sm: 13px;
+  --text-base: 14px;
+  --text-md: 15px;
+  --text-lg: 17px;
+  --text-xl: 20px;
+  --text-2xl: 24px;
+  --text-3xl: 30px;
+
+  --font-normal: 400;
+  --font-medium: 500;
+  --font-semibold: 600;
+  --font-bold: 700;
+
+  --leading-tight: 1.25;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.625;
+
+  /* --- Transitions --- */
+  --transition-fast: 150ms ease;
+  --transition-base: 250ms ease;
+  --transition-slow: 350ms ease;
+
+  /* --- Z-index layers --- */
+  --z-base: 0;
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-overlay: 300;
+  --z-modal: 400;
+  --z-toast: 500;
+  --z-tooltip: 600;
+}
+
+/* ============================================
+   CSS Reset & Base Styles
+   ============================================ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: var(--text-base);
+  -webkit-text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  font-weight: var(--font-normal);
+  line-height: var(--leading-normal);
+  color: var(--text-primary);
+  background-color: var(--bg-body);
+  overflow: hidden;
+}
+
+a {
+  color: var(--primary);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--primary-700);
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-size: inherit;
+}
+
+input, select, textarea {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+img, svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--gray-300);
+  border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gray-400);
+}
+
+/* Selection */
+::selection {
+  background: var(--accent-200);
+  color: var(--gray-900);
+}
+
+/* Focus visible */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Utility: drag region for frameless window */
+.drag-region {
+  -webkit-app-region: drag;
+}
+
+.no-drag {
+  -webkit-app-region: no-drag;
+}
+
+/* Utility: generic hide */
+.hidden {
+  display: none !important;
+}

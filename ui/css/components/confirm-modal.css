@@ -1,0 +1,207 @@
+/* ============================================
+   Component: Confirm Modal
+   Replaces native confirm() / alert() dialogs
+   ============================================ */
+
+/* ── Overlay ── */
+.confirm-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: var(--z-modal, 400);
+  animation: confirm-bg-in 0.2s ease;
+}
+
+@keyframes confirm-bg-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ── Modal Card ── */
+.confirm-modal {
+  background: var(--bg-surface);
+  border-radius: var(--radius-xl, 12px);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.18),
+              0 4px 16px rgba(0, 0, 0, 0.08);
+  width: 380px;
+  max-width: calc(100vw - 32px);
+  padding: var(--space-6, 24px) var(--space-6, 24px) var(--space-5, 20px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  animation: confirm-in 0.25s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+@keyframes confirm-in {
+  from { opacity: 0; transform: scale(0.92) translateY(12px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* ── Icon ── */
+.confirm-modal__icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: var(--space-3, 12px);
+}
+
+.confirm-modal__icon svg {
+  width: 24px;
+  height: 24px;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+  stroke: currentColor;
+}
+
+/* Default variant icon */
+.confirm-modal__icon--default {
+  background: var(--primary-100, #dce3e7);
+  color: var(--primary, #344955);
+}
+
+/* Danger variant icon */
+.confirm-modal__icon--danger {
+  background: var(--error-light, #fdeceb);
+  color: var(--error, #e74c3c);
+}
+
+.confirm-modal__icon--danger svg {
+  fill: var(--error, #e74c3c);
+  fill-opacity: 0.15;
+  stroke: var(--error, #e74c3c);
+}
+
+/* Info variant icon */
+.confirm-modal__icon--info {
+  background: var(--info-light, #ebf5fb);
+  color: var(--info, #3498db);
+}
+
+/* ── Title ── */
+.confirm-modal__title {
+  font-size: var(--text-base, 15px);
+  font-weight: var(--font-bold, 700);
+  color: var(--text-primary);
+  margin: 0 0 var(--space-2, 8px);
+  line-height: 1.3;
+}
+
+/* ── Message ── */
+.confirm-modal__message {
+  font-size: var(--text-sm, 13px);
+  color: var(--text-secondary);
+  line-height: 1.55;
+  margin: 0 0 var(--space-5, 20px);
+  max-width: 320px;
+}
+
+/* ── Actions ── */
+.confirm-modal__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3, 12px);
+  width: 100%;
+}
+
+/* ── Buttons ── */
+.confirm-modal__btn {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 38px;
+  padding: 0 var(--space-5, 20px);
+  border-radius: var(--radius-md, 6px);
+  font-size: var(--text-sm, 13px);
+  font-weight: var(--font-semibold, 600);
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: none;
+  user-select: none;
+}
+
+/* Cancel */
+.confirm-modal__btn--cancel {
+  background: var(--gray-100, #f1f3f5);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-light);
+}
+
+.confirm-modal__btn--cancel:hover {
+  background: var(--gray-200, #e9ecef);
+  color: var(--text-primary);
+}
+
+.confirm-modal__btn--cancel:active {
+  transform: scale(0.97);
+}
+
+/* Confirm — default variant */
+.confirm-modal__btn--confirm.confirm-modal__btn--default {
+  background: var(--primary, #344955);
+  color: var(--white);
+}
+
+.confirm-modal__btn--confirm.confirm-modal__btn--default:hover {
+  background: var(--primary-700, #2d3d47);
+  box-shadow: 0 2px 8px rgba(52, 73, 85, 0.25);
+}
+
+.confirm-modal__btn--confirm.confirm-modal__btn--default:active {
+  background: var(--primary-800, #243039);
+  transform: scale(0.97);
+}
+
+/* Confirm — danger variant */
+.confirm-modal__btn--confirm.confirm-modal__btn--danger {
+  background: var(--error, #e74c3c);
+  color: var(--white);
+}
+
+.confirm-modal__btn--confirm.confirm-modal__btn--danger:hover {
+  background: #d32f2f;
+  box-shadow: 0 2px 10px rgba(231, 76, 60, 0.3);
+}
+
+.confirm-modal__btn--confirm.confirm-modal__btn--danger:active {
+  background: #c62828;
+  transform: scale(0.97);
+}
+
+/* Confirm — info variant */
+.confirm-modal__btn--confirm.confirm-modal__btn--info {
+  background: var(--info, #3498db);
+  color: var(--white);
+}
+
+.confirm-modal__btn--confirm.confirm-modal__btn--info:hover {
+  background: #2980b9;
+  box-shadow: 0 2px 10px rgba(52, 152, 219, 0.3);
+}
+
+.confirm-modal__btn--confirm.confirm-modal__btn--info:active {
+  background: #2471a3;
+  transform: scale(0.97);
+}
+
+/* ── Responsive ── */
+@media (max-width: 420px) {
+  .confirm-modal {
+    width: calc(100vw - 24px);
+    padding: var(--space-5, 20px);
+  }
+
+  .confirm-modal__actions {
+    flex-direction: column-reverse;
+  }
+}

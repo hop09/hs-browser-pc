@@ -1,0 +1,110 @@
+/* ============================================
+   Component: Loader
+   Reusable loading indicators
+   ============================================ */
+
+/* --- Bouncing Dots Loader --- */
+.loader-dots {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 6px;
+  height: 28px;
+}
+
+.loader-dots__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: var(--radius-full);
+  background-color: var(--accent);
+  animation: loader-dots-bounce 0.6s ease-in-out infinite alternate;
+}
+
+.loader-dots__dot:nth-child(1) {
+  animation-delay: 0s;
+  height: 22px;
+  width: 10px;
+  border-radius: 5px;
+}
+
+.loader-dots__dot:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.loader-dots__dot:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes loader-dots-bounce {
+  0% {
+    transform: translateY(0);
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateY(-8px);
+    opacity: 1;
+  }
+}
+
+/* --- Spinner Loader --- */
+.loader-spinner {
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+  border: 3px solid var(--gray-200);
+  border-top-color: var(--accent);
+  border-radius: var(--radius-full);
+  animation: loader-spin 0.7s linear infinite;
+}
+
+.loader-spinner--sm {
+  width: 16px;
+  height: 16px;
+  border-width: 2px;
+}
+
+.loader-spinner--lg {
+  width: 36px;
+  height: 36px;
+  border-width: 4px;
+}
+
+.loader-spinner--primary {
+  border-top-color: var(--primary);
+}
+
+@keyframes loader-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* --- Progress Bar Loader --- */
+.loader-progress {
+  width: 100%;
+  height: 4px;
+  background-color: var(--gray-200);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.loader-progress__bar {
+  height: 100%;
+  background-color: var(--accent);
+  border-radius: var(--radius-full);
+  transition: width var(--transition-base);
+  width: 0%;
+}
+
+.loader-progress--indeterminate .loader-progress__bar {
+  width: 30%;
+  animation: loader-progress-indeterminate 1.5s ease-in-out infinite;
+}
+
+@keyframes loader-progress-indeterminate {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(400%);
+  }
+}

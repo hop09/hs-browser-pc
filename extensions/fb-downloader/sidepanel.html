@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hamza Extractor</title>
+  <style>
+    :root{
+      --bg:#070b14;
+      --panel:#0c1220;
+      --panel-2:#10192c;
+      --line:rgba(148,163,184,.18);
+      --text:#edf4ff;
+      --muted:#8fa0ba;
+      --blue:#4f8cff;
+      --blue-2:#2563eb;
+      --green:#22c55e;
+      --amber:#f59e0b;
+      --red:#ef4444;
+      --shadow:0 22px 70px rgba(0,0,0,.45);
+      --radius:22px;
+    }
+    *{box-sizing:border-box}
+    html,body{min-height:100%;margin:0}
+    body{
+      width:100%;
+      min-width:360px;
+      background:
+        radial-gradient(circle at top left, rgba(79,140,255,.34) 0, transparent 34%),
+        radial-gradient(circle at 92% 12%, rgba(34,197,94,.18) 0, transparent 24%),
+        linear-gradient(145deg,#050814 0,#080d18 42%,#020617 100%);
+      color:var(--text);
+      font-family:Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Arial, sans-serif;
+      letter-spacing:.01em;
+    }
+    button,input,select{font:inherit}
+    .app{padding:16px;max-width:560px;margin:0 auto}
+    .hero{
+      position:relative;
+      overflow:hidden;
+      border:1px solid rgba(255,255,255,.10);
+      border-radius:28px;
+      padding:16px;
+      background:linear-gradient(160deg,rgba(15,23,42,.86),rgba(2,6,23,.72));
+      box-shadow:var(--shadow);
+      backdrop-filter:blur(18px);
+    }
+    .hero:before{
+      content:"";
+      position:absolute;inset:-1px;
+      background:linear-gradient(120deg,rgba(96,165,250,.30),transparent 35%,rgba(34,197,94,.18));
+      opacity:.6;pointer-events:none;
+    }
+    .hero>*{position:relative}
+    .brand{display:flex;align-items:center;gap:13px;margin-bottom:14px}
+    .logo{
+      width:52px;height:52px;border-radius:18px;object-fit:cover;
+      border:1px solid rgba(255,255,255,.20);
+      box-shadow:0 16px 40px rgba(37,99,235,.34);
+    }
+    h1{font-size:20px;line-height:1.1;margin:0 0 4px;font-weight:850;letter-spacing:-.03em}
+    .subtitle{font-size:12px;color:var(--muted);line-height:1.45}
+    .badge{display:inline-flex;align-items:center;border-radius:999px;padding:4px 9px;font-size:10px;font-weight:900;margin-left:7px;letter-spacing:.08em}
+    .badge-blue{background:rgba(59,130,246,.18);color:#bfdbfe;border:1px solid rgba(96,165,250,.28)}
+    .badge-green{background:rgba(34,197,94,.16);color:#bbf7d0;border:1px solid rgba(74,222,128,.24)}
+    .pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+    .pill{font-size:11px;color:var(--muted);border:1px solid var(--line);background:rgba(15,23,42,.62);padding:7px 9px;border-radius:999px}
+    .pill.ok{color:#bbf7d0;border-color:rgba(34,197,94,.32);background:rgba(22,101,52,.18)}
+    .pill.warn{color:#fed7aa;border-color:rgba(245,158,11,.34);background:rgba(120,53,15,.20)}
+    .tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}
+    .tab{
+      border:1px solid var(--line);background:rgba(15,23,42,.72);color:#aebbd2;
+      border-radius:17px;padding:12px 10px;font-weight:850;cursor:pointer;
+      transition:transform .16s ease, border-color .16s ease, background .16s ease;
+    }
+    .tab:hover{transform:translateY(-1px);border-color:rgba(96,165,250,.42)}
+    .tab.active{background:linear-gradient(135deg,rgba(37,99,235,.95),rgba(79,140,255,.88));color:white;box-shadow:0 16px 34px rgba(37,99,235,.32)}
+    .tab#tabPhotos.active{background:linear-gradient(135deg,rgba(5,150,105,.95),rgba(34,197,94,.82));box-shadow:0 16px 34px rgba(5,150,105,.28)}
+    .card{
+      background:linear-gradient(180deg,rgba(15,23,42,.78),rgba(8,13,24,.84));
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      padding:14px;
+      margin-top:12px;
+      box-shadow:0 14px 44px rgba(0,0,0,.28);
+    }
+    .card-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+    .card-title h2{font-size:13px;margin:0;text-transform:uppercase;letter-spacing:.12em;color:#cbd5e1}
+    .hint{font-size:12px;line-height:1.45;color:var(--muted)}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .grid.single{grid-template-columns:1fr}
+    .field{min-width:0}
+    label{display:block;color:#c5d0e5;font-size:11px;font-weight:750;margin:0 0 6px 2px}
+    input,select{
+      width:100%;border:1px solid rgba(148,163,184,.22);outline:0;
+      background:rgba(2,6,23,.74);color:var(--text);border-radius:14px;
+      padding:11px 12px;box-shadow:inset 0 1px 0 rgba(255,255,255,.03);
+    }
+    select{cursor:pointer}
+    input:focus,select:focus{border-color:rgba(96,165,250,.75);box-shadow:0 0 0 4px rgba(96,165,250,.14)}
+    .advanced{margin-top:10px;border:1px solid rgba(148,163,184,.16);border-radius:17px;overflow:hidden;background:rgba(2,6,23,.26)}
+    .advanced summary{cursor:pointer;padding:11px 12px;color:#cbd5e1;font-size:12px;font-weight:850;list-style:none}
+    .advanced summary::-webkit-details-marker{display:none}
+    .advanced .inside{padding:0 12px 12px}
+    .toggle{display:flex;align-items:center;gap:9px;margin-top:10px;color:#cbd5e1;font-size:12px;line-height:1.35}
+    .toggle input{width:17px;height:17px;accent-color:var(--blue)}
+    .actions{display:grid;grid-template-columns:1.4fr .8fr;gap:10px;margin-top:12px}
+    .btn{
+      min-height:46px;border:0;border-radius:16px;padding:12px 14px;color:white;font-weight:900;cursor:pointer;
+      background:linear-gradient(135deg,var(--blue-2),var(--blue));
+      box-shadow:0 16px 34px rgba(37,99,235,.33);
+      transition:transform .16s ease, opacity .16s ease, filter .16s ease;
+    }
+    .btn:hover:not(:disabled){transform:translateY(-1px);filter:brightness(1.05)}
+    .btn:disabled{opacity:.48;cursor:not-allowed;box-shadow:none}
+    .btn.stop{background:linear-gradient(135deg,#dc2626,#f97316);box-shadow:0 16px 34px rgba(220,38,38,.24)}
+    .btn.secondary{background:rgba(15,23,42,.76);border:1px solid rgba(148,163,184,.20);box-shadow:none;color:#dce7fb;font-weight:800}
+    .btn.green{background:linear-gradient(135deg,#059669,#22c55e);box-shadow:0 16px 34px rgba(5,150,105,.24)}
+    .mini-actions{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}
+    .mini-actions.three{grid-template-columns:repeat(3,1fr)}
+    .mini{min-height:38px;border-radius:14px;padding:9px 10px;font-size:12px}
+    .status{
+      display:flex;align-items:flex-start;gap:10px;border:1px solid rgba(96,165,250,.18);
+      background:linear-gradient(135deg,rgba(37,99,235,.12),rgba(15,23,42,.58));
+      border-radius:18px;padding:12px;margin-top:12px;
+    }
+    .dot{width:10px;height:10px;border-radius:99px;background:#64748b;margin-top:4px;box-shadow:0 0 0 5px rgba(100,116,139,.14)}
+    .dot.live{background:#22c55e;box-shadow:0 0 0 6px rgba(34,197,94,.14),0 0 20px rgba(34,197,94,.60);animation:pulse 1s infinite alternate}
+    @keyframes pulse{from{transform:scale(.9)}to{transform:scale(1.12)}}
+    #statusTitle{font-weight:900;font-size:13px;margin-bottom:2px}
+    #statusDetail{color:var(--muted);font-size:12px;line-height:1.35}
+    .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+    .stat{border:1px solid rgba(148,163,184,.16);background:rgba(2,6,23,.52);border-radius:16px;padding:11px 7px;text-align:center}
+    .stat b{display:block;font-size:19px;line-height:1.1;letter-spacing:-.03em}
+    .stat span{display:block;margin-top:4px;color:#8493ad;font-size:9px;text-transform:uppercase;font-weight:850;letter-spacing:.08em}
+    pre{
+      margin:0;max-height:260px;overflow:auto;white-space:pre-wrap;
+      font:11px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+      color:#c7d2e7;background:rgba(2,6,23,.66);border:1px solid rgba(148,163,184,.15);
+      border-radius:18px;padding:12px;
+    }
+    .footer{color:#65748e;text-align:center;font-size:10px;margin:13px 0 2px;line-height:1.45}
+    .fine{font-size:10px;color:#728199;line-height:1.45;margin-top:8px}
+    @media (max-width:420px){.app{padding:12px}.grid,.actions{grid-template-columns:1fr}.mini-actions.three{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}
+  </style>
+</head>
+<body>
+  <main class="app">
+    <section class="hero">
+      <div class="brand">
+        <img class="logo" src="logo.png" alt="Hamza Extractor logo">
+        <div>
+          <h1>Hamza Extractor <span id="modeBadge" class="badge badge-blue">REELS</span></h1>
+          <div class="subtitle">Premium side-panel extractor with built-in HQ media resolver and download queue.</div>
+        </div>
+      </div>
+      <div class="pills">
+        <span id="activeTabHint" class="pill warn">Checking active tab…</span>
+        <span class="pill">JSON</span>
+        <span class="pill">CSV</span>
+        <span class="pill">MP4 Resolver</span>
+        <span class="pill">Deep HQ Resolver</span>
+        <span class="pill">Media Downloads</span>
+      </div>
+    </section>
+
+    <nav class="tabs" aria-label="Extractor mode">
+      <button class="tab active" id="tabReels">🎬 Reels</button>
+      <button class="tab" id="tabPhotos">🖼️ Photos</button>
+    </nav>
+
+    <section class="card">
+      <div class="card-title">
+        <h2>Workflow</h2>
+        <span class="hint" id="targetHelp">Target: Facebook profile Reels tab.</span>
+      </div>
+      <div class="grid single">
+        <div class="field">
+          <label for="actionType">What should Start do?</label>
+          <select id="actionType">
+            <option value="json">Export JSON</option>
+            <option value="csv">Export CSV</option>
+            <option value="urls">Export URLs TXT</option>
+            <option value="download">Download Content</option>
+            <option value="json_download">Export JSON + Download Content</option>
+            <option value="csv_download">Export CSV + Download Content</option>
+          </select>
+        </div>
+      </div>
+      <div class="grid" style="margin-top:10px">
+        <div class="field"><label for="maxPages">Extract batches</label><input id="maxPages" type="number" value="20" min="1" max="200"></div>
+        <div class="field"><label for="delay">Extract delay, ms</label><input id="delay" type="number" value="1500" min="250"></div>
+      </div>
+      <div class="grid" style="margin-top:10px">
+        <div class="field"><label for="downloadLimit">Download limit</label><input id="downloadLimit" type="number" value="0" min="0" placeholder="0 = all"></div>
+        <div class="field"><label for="downloadDelay">Download delay, ms</label><input id="downloadDelay" type="number" value="450" min="0"></div>
+      </div>
+      <div class="grid" style="margin-top:10px">
+        <div class="field"><label for="folderPrefix">Downloads folder name</label><input id="folderPrefix" type="text" value="Hamza Extractor"></div>
+        <div class="field"><label for="resolverWait">HQ resolver wait, ms</label><input id="resolverWait" type="number" value="2600" min="800"></div>
+      </div>
+      <label class="toggle"><input id="deepResolver" type="checkbox" checked> Use Deep HQ Resolver: open each Reel/photo in a background tab, wait for media to load, then scan for the best direct URL</label>
+      <label class="toggle"><input id="resolveReels" type="checkbox" checked> For Reels, also fetch each reel page HTML to find playable MP4 before downloading</label>
+      <label class="toggle"><input id="resolvePhotos" type="checkbox" checked> For Photos, also fetch each photo page HTML to find the largest image URL before downloading</label>
+      <label class="toggle"><input id="fallbackThumbs" type="checkbox"> If MP4 is still unavailable, download the Reel thumbnail instead</label>
+      <div class="actions">
+        <button class="btn" id="startBtn">Start</button>
+        <button class="btn stop" id="stopBtn" disabled>Stop</button>
+      </div>
+      <div class="mini-actions three">
+        <button class="btn secondary mini" id="openTargetBtn">Open Reels Tab</button>
+        <button class="btn secondary mini" id="saveSettingsBtn">Save Settings</button>
+        <button class="btn secondary mini" id="downloadsFolderBtn">Downloads</button>
+      </div>
+    </section>
+
+    <section class="status">
+      <span id="busyDot" class="dot"></span>
+      <div>
+        <div id="statusTitle">Ready</div>
+        <div id="statusDetail">Open a Facebook profile tab first.</div>
+      </div>
+    </section>
+
+    <section class="stats">
+      <div class="stat"><b id="totalStat">0</b><span>Total</span></div>
+      <div class="stat"><b id="batchStat">0</b><span>Batches</span></div>
+      <div class="stat"><b id="lastStat">0</b><span>Last Batch</span></div>
+      <div class="stat"><b id="downloadStat">0</b><span>Downloads</span></div>
+    </section>
+
+    <section class="card">
+      <div class="card-title"><h2>Last result</h2><span class="hint">Use after one successful extraction</span></div>
+      <div class="mini-actions three">
+        <button class="btn green mini" id="downloadLastBtn" disabled>Download Last</button>
+        <button class="btn secondary mini" id="exportLastJsonBtn" disabled>JSON</button>
+        <button class="btn secondary mini" id="exportLastCsvBtn" disabled>CSV</button>
+      </div>
+      <div class="mini-actions" style="margin-top:8px">
+        <button class="btn secondary mini" id="exportLastUrlsBtn" disabled>URLs TXT</button>
+        <button class="btn secondary mini" id="downloadsFolderBtn2" onclick="chrome.downloads.showDefaultFolder()">Downloads Folder</button>
+      </div>
+    </section>
+
+    <details class="advanced">
+      <summary>Advanced GraphQL IDs</summary>
+      <div class="inside">
+        <div class="grid">
+          <div class="field"><label for="docId">Reels doc_id</label><input id="docId" type="text"></div>
+          <div class="field"><label for="collectionId">Reels collection ID</label><input id="collectionId" type="text" placeholder="Auto-detect"></div>
+        </div>
+        <div class="grid" style="margin-top:10px">
+          <div class="field"><label for="imgDocId">Photos doc_id</label><input id="imgDocId" type="text"></div>
+          <div class="field"><label for="imgCollectionId">Photos collection ID</label><input id="imgCollectionId" type="text" placeholder="Auto-detect"></div>
+        </div>
+        <div class="fine">Leave collection IDs empty unless auto-detection fails. Facebook can change these IDs anytime.</div>
+      </div>
+    </details>
+
+    <section class="card">
+      <div class="card-title"><h2>Live log</h2><button class="btn secondary mini" id="clearLogBtn" style="max-width:110px">Clear</button></div>
+      <pre id="log">Ready.</pre>
+      <div class="fine">Download only content you own or have permission to save. Private/account-restricted links may expire or fail.</div>
+    </section>
+
+    <div class="footer">Hamza Extractor v4.3 • Side Panel • Start/Stop • Built-in HQ Resolver • Download Queue</div>
+  </main>
+  <script src="sidepanel.js"></script>
+</body>
+</html>

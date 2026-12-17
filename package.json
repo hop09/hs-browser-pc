@@ -1,0 +1,109 @@
+{
+  "name": "hbrowser",
+  "version": "2.0.0",
+  "description": "HS Browser - Secure Chromium browser with isolated profile management",
+  "main": "main.js",
+  "scripts": {
+    "build:ui": "cd ui && npx vite build",
+    "start": "npm run build:ui && electron .",
+    "dev": "npm run build:ui && electron . --dev",
+    "watch:ui": "cd ui && npx vite build --watch",
+    "dist": "node scripts/prepare-win-code-sign-cache.js && npm run build:ui && electron-builder",
+    "test": "node --test test/*.test.js",
+    "check:syntax": "node --check main.js && node --check preload.js && node --check src/utils/ipc-validation.js && node --check src/browser/launcher.js && node --check src/browser/runtime-ports.js && node --check src/browser/friday-bridge.js",
+    "check": "npm run check:syntax && npm test"
+  },
+  "keywords": [
+    "browser",
+    "chromium",
+    "portable",
+    "profiles",
+    "fingerprint"
+  ],
+  "author": "Muhammad Hamza",
+  "license": "MIT",
+  "dependencies": {
+    "archiver": "^7.0.1",
+    "extract-zip": "^2.0.1",
+    "form-data": "^4.0.5",
+    "http-proxy-agent": "^7.0.2",
+    "https-proxy-agent": "^7.0.6",
+    "jimp": "^1.6.0",
+    "puppeteer-core": "^21.6.1",
+    "sharp": "^0.34.5",
+    "socks": "^2.8.7",
+    "socks-proxy-agent": "^8.0.5",
+    "uuid": "^9.0.1",
+    "yauzl": "^2.10.0"
+  },
+  "devDependencies": {
+    "@sveltejs/vite-plugin-svelte": "^6.2.4",
+    "electron": "^28.0.0",
+    "electron-builder": "^26.0.12",
+    "png-to-ico": "^3.0.1",
+    "svelte": "^5.53.5",
+    "vite": "^7.3.1"
+  },
+  "build": {
+    "appId": "com.hstech.hbrowser",
+    "productName": "HS Browser",
+    "copyright": "Copyright (c) 2026 Muhammad Hamza",
+    "directories": {
+      "output": "dist"
+    },
+    "extraResources": [
+      {
+        "from": "data/locale-data.json",
+        "to": "data/locale-data.json"
+      },
+      {
+        "from": "data/user-agents.json",
+        "to": "data/user-agents.json"
+      },
+      {
+        "from": "extensions",
+        "to": "extensions"
+      }
+    ],
+    "files": [
+      "**/*",
+      "!**/*.ts",
+      "!*.map",
+      "!package-lock.json",
+      "!*.zip",
+      "!dist/**",
+      "!142-0502/**",
+      "!extensions/**",
+      "!assets/ui/**",
+      "!build/**",
+      "!scripts/**",
+      "!data/**",
+      "!.vscode/**",
+      "!node_modules/electron/**",
+      "!**/*.md",
+      "!ui/src/**",
+      "!ui/node_modules/**",
+      "!ui/vite.config.js",
+      "!ui/svelte.config.js"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "assets/app/icon.ico",
+      "legalTrademarks": "HS Tech"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "allowElevation": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "HS Browser",
+      "artifactName": "HS-Browser-Setup-${version}.${ext}",
+      "installerIcon": "assets/app/icon.ico",
+      "uninstallerIcon": "assets/app/icon.ico",
+      "uninstallDisplayName": "HS Browser 2.0",
+      "deleteAppDataOnUninstall": true,
+      "displayLanguageSelector": false
+    }
+  }
+}

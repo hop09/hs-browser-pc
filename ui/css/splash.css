@@ -1,0 +1,150 @@
+/* ============================================
+   Page: Splash Screen
+   Update checking / startup splash
+   ============================================ */
+
+.splash {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background-color: var(--bg-surface);
+}
+
+.splash__body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-5);
+  padding: var(--space-8);
+}
+
+.splash__message {
+  font-size: var(--text-lg);
+  font-weight: var(--font-medium);
+  color: var(--text-secondary);
+  text-align: center;
+  line-height: var(--leading-relaxed);
+}
+
+.splash__version {
+  font-size: var(--text-xs);
+  color: var(--text-tertiary);
+  position: absolute;
+  bottom: var(--space-4);
+  right: var(--space-4);
+}
+
+/* Loader adjustment within splash */
+.splash .loader-dots {
+  margin-top: var(--space-3);
+}
+
+.splash .loader-dots__dot {
+  background-color: var(--primary-300);
+}
+
+/* ── Download Card ── */
+.download-card {
+  display: none;
+  flex-direction: column;
+  gap: var(--space-3);
+  width: 100%;
+  max-width: 300px;
+  padding: var(--space-5);
+  background-color: var(--gray-50);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  animation: download-card-in 0.3s ease;
+}
+
+.download-card.visible {
+  display: flex;
+}
+
+.download-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.download-card__status {
+  font-size: var(--text-sm);
+  font-weight: var(--font-medium);
+  color: var(--text-primary);
+}
+
+.download-card__percent {
+  font-size: var(--text-sm);
+  font-weight: var(--font-semibold);
+  color: var(--primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.download-card__progress {
+  width: 100%;
+  height: 6px;
+  background-color: var(--gray-200);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.download-card__bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--primary-400), var(--primary));
+  border-radius: var(--radius-full);
+  transition: width 0.3s ease;
+}
+
+.download-card__bar.extracting {
+  background: linear-gradient(90deg, var(--accent), var(--accent-700));
+  animation: bar-pulse 1.2s ease-in-out infinite;
+}
+
+.download-card__bar.complete {
+  background: var(--success);
+}
+
+.download-card__size {
+  font-size: var(--text-xs);
+  color: var(--text-tertiary);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.download-card.error .download-card__status {
+  color: var(--error);
+}
+
+.download-card.error .download-card__bar {
+  background: var(--error);
+}
+
+@keyframes download-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bar-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+/* Transition states */
+.splash--fade-out {
+  animation: splash-fade-out 0.4s ease forwards;
+}
+
+@keyframes splash-fade-out {
+  to {
+    opacity: 0;
+  }
+}

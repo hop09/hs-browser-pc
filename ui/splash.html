@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src *; img-src 'self' data:;" />
+  <title>HBrowser</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Design System -->
+  <link rel="stylesheet" href="css/design-system.css" />
+
+  <!-- Components -->
+  <link rel="stylesheet" href="css/components/titlebar.css" />
+  <link rel="stylesheet" href="css/components/loader.css" />
+
+  <!-- Page -->
+  <link rel="stylesheet" href="css/splash.css" />
+</head>
+<body>
+  <div class="splash">
+    <!-- Title Bar -->
+    <div class="titlebar">
+      <div class="titlebar__left">
+        <img src="dist/assets/icon.png" alt="" class="titlebar__icon" />
+        <span class="titlebar__title">HBrowser</span>
+      </div>
+      <div class="titlebar__controls">
+        <button class="titlebar__btn" id="titlebar-minimize" aria-label="Minimize">
+          <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+        <button class="titlebar__btn" id="titlebar-maximize" aria-label="Maximize">
+          <svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="1"/></svg>
+        </button>
+        <button class="titlebar__btn titlebar__btn--close" id="titlebar-close" aria-label="Close">
+          <svg viewBox="0 0 24 24"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Splash Body -->
+    <div class="splash__body">
+      <p class="splash__message" id="splash-message">Checking your network connection
+and resources</p>
+
+      <!-- Bouncing Dots Loader (Reusable Component) -->
+      <div class="loader-dots" id="splash-loader">
+        <div class="loader-dots__dot"></div>
+        <div class="loader-dots__dot"></div>
+        <div class="loader-dots__dot"></div>
+      </div>
+
+      <!-- Download Progress (hidden by default) -->
+      <div class="download-card" id="splash-download">
+        <div class="download-card__header">
+          <span class="download-card__status" id="download-status">Preparing...</span>
+          <span class="download-card__percent" id="download-percent">0%</span>
+        </div>
+        <div class="download-card__progress">
+          <div class="download-card__bar" id="download-progress-bar"></div>
+        </div>
+        <span class="download-card__size" id="download-size">Calculating...</span>
+      </div>
+    </div>
+
+    <span class="splash__version">v2.0</span>
+  </div>
+
+  <script type="module" src="js/splash.js"></script>
+</body>
+</html>
